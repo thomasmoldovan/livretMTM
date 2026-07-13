@@ -1,0 +1,12 @@
+{
+    "name": "icf-atlantique/livret-mems",
+    "description": "Online Livret de Suivi Management System",
+    "require": {
+        "php": "^8.2"
+    },
+    "authors": [
+        {
+            "name": "ICF Atlantique Formation"
+        }
+    ]
+}

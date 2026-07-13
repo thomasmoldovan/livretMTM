@@ -1,0 +1,36 @@
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+vendor/
+node_modules/
+composer.lock
+
+# IDE & OS
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.DS_Store
+Thumbs.db
+
+# Documentation
+*.docx
+*.doc
+*.md
+*.pdf
+
+# Logs & Temp
+*.log
+tmp/
+temp/
+*.tmp
+
+# Database
+*.sqlite
+*.db
+
+# Claude
+.claude/
