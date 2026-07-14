@@ -38,7 +38,7 @@ DB_NAME=livret_mems
 
 ## Project Structure
 
-(To be defined during architecture phase)
+See [PLAN.md](PLAN.md) §2 for the planned directory layout and §4 for the database schema.
 
 ## Development
 
@@ -49,6 +49,7 @@ DB_NAME=livret_mems
 
 ## Documentation
 
-- `REQUIREMENTS.md` - Detailed functional requirements
+- `REQUIREMENTS.md` - Build-ready functional spec (roles, sections, permissions, features)
+- `PLAN.md` - Implementation plan (architecture, database schema, build milestones)
 - `SUMMARY.md` - Project overview, source-document analysis, and key decisions
-- `QUESTIONS.md` - Open questions to resolve before implementation
+- `QUESTIONS.md` - Decision log (all questions answered, marked ✅)

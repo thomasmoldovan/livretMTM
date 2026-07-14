@@ -61,7 +61,7 @@ Going custom gives full control over the exact booklet layout, per-role field pe
 | **Formateur·rice** (trainer) | CCP evaluations & % acquisition; transversal modules; dossier validation; final eval (trainer column) | Assigned livrets |
 | **Administration** | Accounts, livret creation, role assignment, cohorts, exports | Everything |
 
-Exact field-by-field authorship is detailed in [REQUIREMENTS.md §3](REQUIREMENTS.md); a few uncertain assignments are flagged in [QUESTIONS.md](QUESTIONS.md).
+Exact field-by-field authorship and input types are in [REQUIREMENTS.md §3.9](REQUIREMENTS.md); the full permissions matrix is in §2.4. (All authorship questions are resolved.)
 
 ---
 
@@ -80,29 +80,24 @@ Static vs. dynamic split matters: reference sections (objectives, synoptic view,
 
 ---
 
-## 6. Proposed high-level data entities (for the planning phase)
+## 6. Data model
 
-Not a schema — a first sketch to be refined when we plan:
+The full MySQL schema lives in [PLAN.md §4](PLAN.md). In short:
 
-- **users** — id, email, password_hash, first/last name, role, active, timestamps.
-- **promotions** (cohorts) — id, label, year, start/end dates.
-- **livrets** — id, apprentice_user_id, promotion_id, company, contract_type, status, timestamps.
-- **livret_members** — livret_id, user_id, role *(links tutor/trainer to a livret; many-to-many)*.
-- **Section data tables** — behavior grid; CCP competency logs; CCP evaluations; problem-framing dossiers; company activities; transversal modules; final competency evaluation; review meetings.
-- **validations/signatures** — who + role + timestamp per signable block (or embedded columns).
-- **Static reference content** — seeded (objectives, synoptic mapping, guiding questions, exam table).
+- **users**, **promotions** (cohorts), and **livrets** — the latter with **direct** apprentice/tutor/trainer foreign keys (exactly one of each per livret, per the confirmed model).
+- **Seeded reference catalogs** — competencies (M1–M10), behavior criteria, BAT modules.
+- **One `livret_*` table per section** (S0–S7) for the filled-in data.
+- **`validations`** — timestamped signing + block locking.
+- **`audit_log`** — full change history.
 
 ---
 
 ## 7. Current repository state
 
-Already scaffolded (initial commit): `.env` / `.env.example`, `composer.json` (PHP ^8.2), `.gitignore`, `README.md`. Source docs present in **both `.docx` and `.pdf`**. Documentation added: `REQUIREMENTS.md`, `SUMMARY.md`, `QUESTIONS.md`. **No application code yet.**
+Already scaffolded (initial commit): `.env` / `.env.example`, `composer.json` (PHP ^8.2), `.gitignore`, `README.md`. Source docs present in **both `.docx` and `.pdf`**. Documentation added: `REQUIREMENTS.md` (build-ready spec), `PLAN.md` (architecture + schema + milestones), `SUMMARY.md`, `QUESTIONS.md` (all answered). **No application code yet.**
 
-## 8. Suggested next steps (not started — awaiting go-ahead)
+## 8. Next steps
 
-1. Resolve the open items in [QUESTIONS.md](QUESTIONS.md) (esp. field authorship, signature model, language, hosting).
-2. Design the **database schema** and **role/permission matrix**.
-3. Define the **application architecture** (routing, auth, sessions, templating, PDF library) with no framework.
-4. Break the build into milestones (auth → livret CRUD → per-role forms → validations → PDF export → admin/cohorts).
+Discovery, spec, and plan are complete. Next is to **build**, starting with an **MVP** (a thin end-to-end slice) and then following the phases in [PLAN.md §7](PLAN.md). The MVP scope and a couple of onboarding details are being confirmed before Phase 0.
 
-> No code has been written yet — this phase is understanding & documentation only.
+> No application code has been written yet.
