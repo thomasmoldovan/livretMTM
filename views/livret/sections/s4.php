@@ -16,11 +16,11 @@ $inputCls = form_input_class();
 <div class="space-y-6">
     <?php foreach ([1, 2, 3] as $ccp): ?>
         <?php $rows = $activities[$ccp] ?? []; ?>
-        <form method="post" action="<?= e(url('/livrets/' . $livret['id'] . '/s4')) ?>" class="js-activity-form overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" data-next-index="<?= count($rows) ?>">
+        <form method="post" action="<?= e(url('/livrets/' . $livret['id'] . '/s4')) ?>" class="js-activity-form rounded-xl border border-slate-200 bg-white shadow-sm" data-next-index="<?= count($rows) ?>">
             <?= csrf_field() ?>
             <input type="hidden" name="part" value="activities">
             <input type="hidden" name="ccp_no" value="<?= $ccp ?>">
-            <div class="flex items-center gap-2 border-b border-slate-100 bg-icf-pale p-4">
+            <div class="flex items-center gap-2 rounded-t-xl border-b border-slate-100 bg-icf-pale p-4">
                 <h2 class="text-sm font-semibold text-navy">CCP <?= $ccp ?> — <?= e(__('ccp.' . $ccp)) ?></h2>
                 <?= info_icon(__('sections.s4_fields.help')) ?>
             </div>

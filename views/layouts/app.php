@@ -30,18 +30,21 @@
                         <a href="<?= e(url('/admin/promotions')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.promotions.title')) ?></a>
                         <a href="<?= e(url('/admin/livrets')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.livrets.title')) ?></a>
                     <?php endif; ?>
-                    <a href="<?= e(url('/settings')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white" title="<?= e(__('nav.settings')) ?>">
-                        <i class="bi bi-gear" aria-hidden="true"></i>
-                        <span class="hidden lg:inline"><?= e(__('nav.settings')) ?></span>
-                    </a>
-                    <span class="hidden text-icf-pale sm:inline"><?= e(trim($navUser['first_name'] . ' ' . $navUser['last_name'])) ?></span>
-                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white ring-1 ring-white/20"><?= e(__('roles.' . $navUser['role'])) ?></span>
-                    <form method="post" action="<?= e(url('/logout')) ?>" class="inline">
-                        <?= csrf_field() ?>
-                        <button type="submit" class="rounded-md px-3 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white">
-                            <?= e(__('nav.logout')) ?>
+                    <div class="user-menu relative">
+                        <button type="button" class="user-menu-trigger flex items-center gap-2 rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white" aria-haspopup="true" aria-expanded="false">
+                            <span class="hidden sm:inline"><?= e(trim($navUser['first_name'] . ' ' . $navUser['last_name'])) ?></span>
+                            <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white ring-1 ring-white/20"><?= e(__('roles.' . $navUser['role'])) ?></span>
+                            <i class="bi bi-chevron-down text-xs" aria-hidden="true"></i>
                         </button>
-                    </form>
+                        <div class="user-menu-panel absolute right-0 top-full z-20 mt-2 hidden w-44 overflow-hidden rounded-lg border border-slate-200 bg-white text-slate-700 shadow-lg">
+                            <form method="post" action="<?= e(url('/logout')) ?>">
+                                <?= csrf_field() ?>
+                                <button type="submit" class="block w-full px-3 py-2 text-left text-sm hover:bg-slate-50">
+                                    <?= e(__('nav.logout')) ?>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 <?php else: ?>
                     <a href="<?= e(url('/login')) ?>" class="rounded-md px-3 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white">
                         <?= e(__('nav.login')) ?>

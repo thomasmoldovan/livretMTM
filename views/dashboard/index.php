@@ -7,7 +7,7 @@
  * @var array{livrets: int, users: int, promotions: int}|null $stats
  */
 ?>
-<section class="mx-auto max-w-3xl">
+<section class="mx-auto max-w-5xl">
     <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 p-6">
             <div>
@@ -22,9 +22,7 @@
         </div>
 
         <div class="p-6">
-            <p class="text-sm text-slate-600"><?= e(__('dashboard.placeholder')) ?></p>
-
-            <dl class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+            <dl class="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div class="rounded-lg bg-slate-50 p-3">
                     <dt class="text-xs font-medium uppercase tracking-wide text-slate-400"><?= e(__('dashboard.role')) ?></dt>
                     <dd class="mt-1 text-sm font-medium text-slate-700"><?= e(__('roles.' . $user['role'])) ?></dd>

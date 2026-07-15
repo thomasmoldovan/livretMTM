@@ -12,7 +12,7 @@ $inputClasses = 'mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 
 $personLabel = static fn (array $u): string => trim($u['first_name'] . ' ' . $u['last_name']) . ' (' . $u['email'] . ')';
 ?>
 <section class="mx-auto max-w-lg">
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 p-6">
             <h1 class="text-lg font-semibold text-navy"><?= e(__('admin.livrets.create_title')) ?></h1>
         </div>

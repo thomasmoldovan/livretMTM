@@ -5,6 +5,9 @@
  * substituting __INDEX__ in the template's name="" attributes with an
  * incrementing counter so every submitted row index is unique regardless of
  * adds/removes in between (see views/livret/sections/s4.php).
+ *
+ * Header user menu: click-toggle dropdown (name/role/logout), closes on
+ * outside click or Escape.
  */
 (function ($) {
     'use strict';
@@ -21,6 +24,30 @@
 
         $(document).on('click', '.js-remove-activity', function () {
             $(this).closest('tr').remove();
+        });
+
+        $(document).on('click', '.user-menu-trigger', function (e) {
+            e.stopImmediatePropagation();
+            var $panel = $(this).siblings('.user-menu-panel');
+            var open = $panel.is(':hidden');
+            $('.user-menu-panel').addClass('hidden');
+            $('.user-menu-trigger').attr('aria-expanded', 'false');
+            if (open) {
+                $panel.removeClass('hidden');
+                $(this).attr('aria-expanded', 'true');
+            }
+        });
+
+        $(document).on('click', function () {
+            $('.user-menu-panel').addClass('hidden');
+            $('.user-menu-trigger').attr('aria-expanded', 'false');
+        });
+
+        $(document).on('keydown', function (e) {
+            if (e.key === 'Escape') {
+                $('.user-menu-panel').addClass('hidden');
+                $('.user-menu-trigger').attr('aria-expanded', 'false');
+            }
         });
     });
 })(window.jQuery);

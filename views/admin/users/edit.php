@@ -10,7 +10,7 @@ $roles = ['apprentice', 'tutor', 'trainer', 'admin'];
 $val = static fn (string $key) => $old[$key] ?? $user[$key] ?? '';
 ?>
 <section class="mx-auto max-w-lg">
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 p-6">
             <h1 class="text-lg font-semibold text-navy"><?= e(__('admin.users.edit_title')) ?></h1>
         </div>

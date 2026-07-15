@@ -16,7 +16,7 @@ $inputCls   = form_input_class();
 <form method="post" action="<?= e(url('/livrets/' . $livret['id'] . '/s2')) ?>">
     <?= csrf_field() ?>
 
-    <div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+    <div class="rounded-xl border border-slate-200 bg-white shadow-sm">
         <div class="flex items-center gap-2 border-b border-slate-100 p-6">
             <h2 class="text-sm font-semibold text-slate-700"><?= e(__('sections.s2.title')) ?></h2>
             <?= info_icon(__('sections.s2_fields.help')) ?>

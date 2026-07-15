@@ -139,10 +139,19 @@ if (!function_exists('url')) {
 if (!function_exists('asset')) {
     /**
      * URL for a file under public/assets, e.g. asset('css/app.css').
+     *
+     * Appends a `?v=<mtime>` cache-buster so browsers pick up edited CSS/JS
+     * immediately instead of serving a stale cached copy after a deploy.
      */
     function asset(string $path): string
     {
-        return Config::url('assets/' . ltrim($path, '/'));
+        $relative = ltrim($path, '/');
+        $url      = Config::url('assets/' . $relative);
+
+        $file = base_path('public/assets/' . $relative);
+        $mtime = is_file($file) ? filemtime($file) : false;
+
+        return $mtime !== false ? $url . '?v=' . $mtime : $url;
     }
 }
 
