@@ -232,7 +232,7 @@ Status legend: ✅ done · 🔨 in progress · ⬜ planned. Update the row when 
 | **1 — Auth** | Login/logout, hashed passwords, self-service email reset, session guard, roles; seed first admin. | 🔨 Login/logout/guard/roles + admin seed done (2026-07-15, `admin@libre.com`); **email invite + reset deferred** |
 | **2 — Admin core** | User CRUD, promotions (cohorts) CRUD, livret create + assign apprentice/tutor/trainer, statuses. | ✅ **Done** — 2026-07-15 |
 | **3 — Shell & dashboards** | Per-role dashboard (livrets + pending), livret overview + section nav, privacy isolation wired to Authorizer. | ✅ **Done** — 2026-07-15 |
-| **4 — Section forms** | Seed catalogs (competencies/criteria/BAT); build S0, S2, S3a/b/c, S4, S5, S6, S7 with partial saves, French labels, **info-icon tooltips**; apply **Appendix D corrections**. | ⬜ Planned |
+| **4 — Section forms** | Seed catalogs (competencies/criteria/BAT); build S0, S2, S3a/b/c, S4, S5, S6, S7 with partial saves, French labels, **info-icon tooltips**; apply **Appendix D corrections**. | ✅ **Done** — 2026-07-15 |
 | **5 — Validation & locking** | *Valider*/*Rouvrir* actions, per-block locks, admin override. | ⬜ Planned |
 | **6 — Audit trail** | Field-level change logging on all writes + validation/login/export events; admin audit view. | ⬜ Planned |
 | **7 — PDF export** | Print template + Dompdf, draft watermark, validations rendered, admin-only. | ⬜ Planned |

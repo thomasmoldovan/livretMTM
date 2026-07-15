@@ -43,6 +43,7 @@ return static function (Router $router): void {
     // trainer see only their own/assigned livret; admin sees any).
     $router->get('/livrets/{id}', [MyLivretController::class, 'show'], $auth);
     $router->get('/livrets/{id}/{key}', [MyLivretController::class, 'section'], $auth);
+    $router->post('/livrets/{id}/{key}', [MyLivretController::class, 'saveSection'], $auth);
 
     // Admin — users.
     $router->get('/admin/users', [UserController::class, 'index'], $admin);

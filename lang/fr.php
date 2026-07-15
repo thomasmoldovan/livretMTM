@@ -175,6 +175,24 @@ return [
         'section_not_ready'  => 'Cette section sera disponible à la Phase 4.',
         'back_to_livret'     => 'Retour au livret',
         'author'             => 'Rédigé par',
+
+        'save'            => 'Enregistrer',
+        'saved'           => 'Section enregistrée.',
+        'locked_status'   => 'Ce livret est terminé ou archivé : lecture seule pour les rôles non-administrateurs.',
+        'forbidden_edit'  => "Vous n'avez pas les droits pour modifier cette partie de la section.",
+        'not_filled'      => 'Non renseigné',
+        'date'            => 'Date',
+        'name'            => 'Nom',
+        'signature'       => 'Signature',
+        'add_row'         => 'Ajouter une ligne',
+        'remove_row'      => 'Supprimer',
+        'invalid_input'   => 'Certaines valeurs saisies sont invalides ; elles ont été ignorées.',
+    ],
+
+    'ccp' => [
+        1 => "Manager l'équipe de son périmètre au sein de l'établissement marchand",
+        2 => "Développer la dynamique commerciale de son périmètre au sein de l'établissement marchand",
+        3 => "Contribuer à la performance commerciale et à la rentabilité de son périmètre au sein de l'établissement marchand",
     ],
 
     'sections' => [
@@ -187,6 +205,125 @@ return [
         's5'  => ['title' => 'Activités transversales (BAT)',              'author' => 'Formateur·rice'],
         's6'  => ['title' => 'Évaluation de fin de formation',             'author' => 'Formateur·rice & Tuteur·rice'],
         's7'  => ['title' => 'Entretiens-bilan',                            'author' => 'Formateur·rice'],
+
+        's2_fields' => [
+            'groups' => [
+                'general'   => 'Comportement général',
+                'teamwork'  => 'Travail en équipe',
+                'qualities' => 'Qualités professionnelles',
+            ],
+            'moments' => [
+                'debut'    => 'Début de formation',
+                'en_cours' => 'En cours de formation',
+                'fin'      => 'Fin de formation',
+            ],
+            'levels' => [
+                'minus' => '-',
+                'mid'   => '-/+',
+                'plus'  => '+',
+            ],
+            'filled_by' => 'Renseigné par',
+            'help'      => "Évaluation du tuteur : aptitudes et comportements professionnels de l'apprenant·e, à trois moments du parcours.",
+        ],
+
+        's3a_fields' => [
+            'date' => 'Date',
+            'note' => 'Observations',
+            'help' => "Journal d'évaluation : une date et une observation par compétence, au fil des séances en centre de formation.",
+        ],
+
+        's3b_fields' => [
+            'date'    => 'Date',
+            'comment' => 'Commentaires du formateur',
+            'pct'     => "% d'acquisition",
+            'help'    => 'Évaluation de synthèse du bloc de compétences (CCP), en fin de bloc.',
+        ],
+
+        's3c_fields' => [
+            'format_reminder' => [
+                1 => "Document écrit, présenté en quatre parties, comporte entre 16 et 24 pages, hors page de garde, sommaire et annexe. Pour illustrer la présentation de ces travaux, le candidat conçoit un diaporama de 18 à 24 diapositives, hors page de garde et sommaire.",
+                3 => "Document écrit, présenté en trois parties, comporte entre 12 et 18 pages, hors page de garde, sommaire et annexe. Pour illustrer la présentation de ces travaux, le candidat conçoit un diaporama de 12 à 18 diapositives, hors page de garde et sommaire.",
+            ],
+            'context'               => 'Présentation synthétique du contexte',
+            'problematic'           => 'Problématique retenue',
+            'problematic_template'  => 'Formulation type : « Comment / Dans quelle mesure … permet(tra) de … afin de … ? »',
+            'guiding_questions_help' => "Aide à la formulation de la problématique — un fil conducteur sur les parties du dossier.",
+            'guiding_questions' => [
+                1 => [
+                    "Partie 1 — Animer l'équipe de son périmètre" => [
+                        'Comment transmettre les consignes et animer les briefings ?',
+                        'Communication managériale adaptée.',
+                    ],
+                    "Partie 2 — Planifier et coordonner l'activité de l'équipe de son périmètre" => [
+                        'Comment répartir la charge de travail ?',
+                        'Gestion des imprévus et prévention des risques.',
+                    ],
+                    'Partie 3 — Accompagner et évaluer la performance individuelle' => [
+                        'Quels leviers de motivation ?',
+                        'Adéquation des accompagnements aux besoins identifiés.',
+                    ],
+                    "Partie 4 — Processus de recrutement et d'intégration des collaborateurs" => [
+                        "Comment évaluer l'adéquation entre le profil et le poste ?",
+                        "Comment personnaliser le parcours d'intégration et le suivi de la période d'essai ?",
+                    ],
+                ],
+                3 => [
+                    'Partie 1 — Analyser la performance commerciale de son périmètre' => [
+                        'Quels indicateurs de performance ?',
+                        'Comment respecter les délais ?',
+                    ],
+                    'Partie 2 — Analyser la rentabilité de son périmètre' => [
+                        'Quels indicateurs clés de rentabilité ?',
+                        'Comment détecter les écarts et quelles sont leurs causes ?',
+                    ],
+                    'Partie 3 — Proposer des actions correctives' => [
+                        'Évaluation des résultats et identification des écarts persistants.',
+                        "Quelles propositions d'ajustement ?",
+                    ],
+                ],
+            ],
+            'tutor_opinion'   => 'Avis du tuteur',
+            'trainer_opinion' => 'Avis du formateur',
+            'remarks'         => 'Remarques',
+            'opinions' => [
+                'favorable'   => 'Favorable',
+                'a_ajuster'   => 'À ajuster',
+                'defavorable' => 'Défavorable',
+            ],
+        ],
+
+        's4_fields' => [
+            'activity_text' => 'Activité réalisée en entreprise',
+            'means_text'    => 'Périodes / moyens mobilisés',
+            'comment'       => 'Commentaire du tuteur',
+            'help'          => 'Activités réalisées en entreprise en lien avec ce bloc de compétences (CCP), ainsi que les périodes et moyens mobilisés.',
+        ],
+
+        's5_fields' => [
+            'objective'     => 'Objectif du module',
+            'acquired'      => 'Acquis',
+            'not_acquired'  => 'Non acquis',
+            'comment'       => 'Commentaire du formateur',
+        ],
+
+        's6_fields' => [
+            'trainer_col'     => 'Formateur',
+            'tutor_col'       => 'Tuteur',
+            'acquired'        => 'A',
+            'not_acquired'    => 'NA',
+            'trainer_comment' => 'Commentaire global de la formation (formateur)',
+            'tutor_comment'   => 'Commentaire global de la formation (tuteur)',
+        ],
+
+        's7_fields' => [
+            'moments' => [
+                'debut'       => 'Début de formation',
+                'mi_parcours' => 'Mi-parcours de formation',
+                'fin'         => 'Fin de formation',
+            ],
+            'assessment'  => 'Bilan de la période écoulée',
+            'action_plan' => 'Plan d\'actions pour la prochaine période',
+        ],
     ],
 
     'footer' => [

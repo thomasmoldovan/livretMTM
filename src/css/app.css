@@ -20,4 +20,13 @@
     .tooltip-bubble {
         @apply pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max max-w-xs -translate-x-1/2 rounded-md bg-navy px-2.5 py-1.5 text-xs font-normal normal-case text-white shadow-lg group-hover:block group-focus-visible:block;
     }
+
+    /* Section-form radio group rendered as a row of pills (S2/S3c/S5/S6). */
+    .radio-pill {
+        @apply inline-flex min-w-[3rem] cursor-pointer items-center justify-center rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-600 transition hover:border-icf-accent has-[:checked]:border-icf-accent has-[:checked]:bg-icf-accent has-[:checked]:text-white has-[:disabled]:cursor-default has-[:disabled]:opacity-60 has-[:disabled]:hover:border-slate-300;
+    }
+
+    .radio-pill input {
+        @apply sr-only;
+    }
 }

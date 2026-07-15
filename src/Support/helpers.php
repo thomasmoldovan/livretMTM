@@ -98,6 +98,34 @@ if (!function_exists('__')) {
     }
 }
 
+if (!function_exists('lang')) {
+    /**
+     * Raw (non-string-coerced) access to a lang/fr.php value by dot key —
+     * for arrays (option lists, structured help content). Use __() instead
+     * for plain strings, which also does :placeholder substitution.
+     */
+    function lang(string $key, mixed $default = null): mixed
+    {
+        static $strings = null;
+
+        if ($strings === null) {
+            $file = base_path('lang/fr.php');
+            $strings = is_file($file) ? (require $file) : [];
+        }
+
+        $value = $strings;
+        foreach (explode('.', $key) as $segment) {
+            if (is_array($value) && array_key_exists($segment, $value)) {
+                $value = $value[$segment];
+            } else {
+                return $default;
+            }
+        }
+
+        return $value;
+    }
+}
+
 if (!function_exists('url')) {
     /**
      * Absolute URL for an app-relative path (respects the subfolder base).
@@ -191,6 +219,22 @@ if (!function_exists('info_icon')) {
         }
 
         return partial('partials/info-icon', ['text' => $text]);
+    }
+}
+
+if (!function_exists('form_input_class')) {
+    /** Shared Tailwind class string for text/date/number inputs, selects, and textareas. */
+    function form_input_class(): string
+    {
+        return 'mt-1 block w-full rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-icf-accent focus:outline-none focus:ring-1 focus:ring-icf-accent';
+    }
+}
+
+if (!function_exists('form_button_class')) {
+    /** Shared Tailwind class string for the primary submit button. */
+    function form_button_class(): string
+    {
+        return 'rounded-lg bg-navy px-4 py-2 text-sm font-semibold text-white transition hover:bg-navy/90 focus:outline-none focus:ring-2 focus:ring-icf-accent focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50';
     }
 }
 
