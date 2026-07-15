@@ -12,6 +12,7 @@ use App\Core\HttpException;
 use App\Core\Request;
 use App\Core\Response;
 use App\Core\Session;
+use App\Repositories\LivretRepository;
 
 /**
  * Admin livret management: create + assign apprentice/tutor/trainer, and
@@ -105,19 +106,7 @@ final class LivretController extends Controller
 
     public function show(Request $request, string $id): Response
     {
-        $livret = Db::fetch(
-            'SELECT l.*, p.label AS promotion_label,
-                    a.first_name AS apprentice_first, a.last_name AS apprentice_last, a.email AS apprentice_email,
-                    t.first_name AS tutor_first, t.last_name AS tutor_last, t.email AS tutor_email,
-                    f.first_name AS trainer_first, f.last_name AS trainer_last, f.email AS trainer_email
-             FROM livrets l
-             JOIN promotions p ON p.id = l.promotion_id
-             JOIN users a ON a.id = l.apprentice_user_id
-             JOIN users t ON t.id = l.tutor_user_id
-             JOIN users f ON f.id = l.trainer_user_id
-             WHERE l.id = ?',
-            [(int) $id],
-        );
+        $livret = LivretRepository::find((int) $id);
 
         if ($livret === null) {
             throw HttpException::notFound();

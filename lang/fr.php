@@ -39,13 +39,22 @@ return [
     ],
 
     'dashboard' => [
-        'title'       => 'Tableau de bord',
-        'greeting'    => 'Bonjour, :name',
-        'placeholder' => 'Votre espace est prêt. Les vues par rôle (livrets et actions en attente) arriveront dans une prochaine étape.',
-        'account'     => 'Compte',
-        'role'        => 'Rôle',
-        'last_login'  => 'Dernière connexion',
-        'never'       => '—',
+        'title'            => 'Tableau de bord',
+        'greeting'         => 'Bonjour, :name',
+        'placeholder'      => 'Votre espace est prêt.',
+        'account'          => 'Compte',
+        'role'             => 'Rôle',
+        'last_login'       => 'Dernière connexion',
+        'never'            => '—',
+        'my_livret'        => 'Mon livret',
+        'my_livrets'       => 'Mes livrets',
+        'no_livret'        => 'Aucun livret ne vous a été assigné pour le moment.',
+        'view_livret'      => 'Voir le livret',
+        'admin_overview'   => "Vue d'ensemble",
+        'stat_livrets'     => 'Livrets',
+        'stat_users'       => 'Utilisateurs actifs',
+        'stat_promotions'  => 'Promotions actives',
+        'manage_livrets'   => 'Gérer les livrets',
     ],
 
     'errors' => [
@@ -156,6 +165,28 @@ return [
             'status_completed'   => 'Terminé',
             'status_archived'    => 'Archivé',
         ],
+    ],
+
+    'livret' => [
+        'overview_title'     => 'Livret de suivi',
+        'sections_title'     => 'Sections',
+        'back_to_dashboard'  => 'Retour au tableau de bord',
+        'view_sections'      => 'Voir les sections',
+        'section_not_ready'  => 'Cette section sera disponible à la Phase 4.',
+        'back_to_livret'     => 'Retour au livret',
+        'author'             => 'Rédigé par',
+    ],
+
+    'sections' => [
+        's0'  => ['title' => 'Identité / Page de garde',                    'author' => 'Administration'],
+        's2'  => ['title' => 'Aptitudes et comportement professionnels',    'author' => 'Tuteur·rice'],
+        's3a' => ['title' => "Journal d'évaluation des compétences",        'author' => 'Formateur·rice'],
+        's3b' => ['title' => 'Évaluation CCP',                              'author' => 'Formateur·rice'],
+        's3c' => ['title' => 'Dossier de cadrage de la problématique',      'author' => 'Apprenant·e'],
+        's4'  => ['title' => 'Activités en entreprise',                    'author' => 'Apprenant·e & Tuteur·rice'],
+        's5'  => ['title' => 'Activités transversales (BAT)',              'author' => 'Formateur·rice'],
+        's6'  => ['title' => 'Évaluation de fin de formation',             'author' => 'Formateur·rice & Tuteur·rice'],
+        's7'  => ['title' => 'Entretiens-bilan',                            'author' => 'Formateur·rice'],
     ],
 
     'footer' => [

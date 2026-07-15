@@ -14,6 +14,7 @@ use App\Controllers\Admin\UserController;
 use App\Controllers\AuthController;
 use App\Controllers\DashboardController;
 use App\Controllers\HomeController;
+use App\Controllers\LivretController as MyLivretController;
 use App\Controllers\SettingsController;
 use App\Core\Router;
 use App\Middleware\RequireAuth;
@@ -37,6 +38,11 @@ return static function (Router $router): void {
     // Per-user settings (any role).
     $router->get('/settings', [SettingsController::class, 'show'], $auth);
     $router->post('/settings', [SettingsController::class, 'update'], $auth);
+
+    // Livret overview + section navigation (privacy-isolated: apprentice/tutor/
+    // trainer see only their own/assigned livret; admin sees any).
+    $router->get('/livrets/{id}', [MyLivretController::class, 'show'], $auth);
+    $router->get('/livrets/{id}/{key}', [MyLivretController::class, 'section'], $auth);
 
     // Admin — users.
     $router->get('/admin/users', [UserController::class, 'index'], $admin);

@@ -13,15 +13,18 @@
 
     <header class="bg-navy text-white shadow-sm">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-3">
-            <span class="grid h-10 w-10 place-items-center rounded-lg bg-white/10 font-bold tracking-tight ring-1 ring-white/20">
-                ICFa
-            </span>
-            <div class="leading-tight">
-                <p class="font-semibold"><?= e(config('app.name')) ?></p>
-                <p class="text-xs text-icf-pale">ICF Atlantique Formation — Saint-Nazaire</p>
-            </div>
+            <a href="<?= e(url('/')) ?>" class="flex items-center gap-3">
+                <span class="grid h-10 w-10 place-items-center rounded-lg bg-white/10 font-bold tracking-tight ring-1 ring-white/20">
+                    ICFa
+                </span>
+                <div class="leading-tight">
+                    <p class="font-semibold"><?= e(config('app.name')) ?></p>
+                    <p class="text-xs text-icf-pale">ICF Atlantique Formation — Saint-Nazaire</p>
+                </div>
+            </a>
             <nav class="ml-auto flex items-center gap-3 text-sm">
                 <?php if (is_logged_in()): $navUser = current_user(); ?>
+                    <a href="<?= e(url('/dashboard')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('nav.dashboard')) ?></a>
                     <?php if (user_has_role('admin')): ?>
                         <a href="<?= e(url('/admin/users')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.users.title')) ?></a>
                         <a href="<?= e(url('/admin/promotions')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.promotions.title')) ?></a>

@@ -9,9 +9,7 @@ $statuses = ['draft', 'in_progress', 'completed', 'archived'];
                 <h1 class="text-xl font-bold text-navy"><?= e(trim($livret['apprentice_first'] . ' ' . $livret['apprentice_last'])) ?></h1>
                 <p class="mt-1 text-sm text-slate-500"><?= e($livret['promotion_label']) ?></p>
             </div>
-            <span class="rounded-full bg-icf-pale px-3 py-1 text-xs font-semibold uppercase tracking-wide text-navy">
-                <?= e(__('admin.livrets.status_' . $livret['status'])) ?>
-            </span>
+            <?= partial('partials/status-badge', ['status' => $livret['status']]) ?>
         </div>
 
         <div class="grid grid-cols-1 gap-4 p-6 sm:grid-cols-3">
@@ -61,5 +59,8 @@ $statuses = ['draft', 'in_progress', 'completed', 'archived'];
         </div>
     </div>
 
-    <a href="<?= e(url('/admin/livrets')) ?>" class="mt-4 inline-block text-sm text-slate-500 hover:underline">&larr; <?= e(__('admin.livrets.back_to_list')) ?></a>
+    <div class="mt-4 flex flex-wrap items-center gap-4">
+        <a href="<?= e(url('/admin/livrets')) ?>" class="text-sm text-slate-500 hover:underline">&larr; <?= e(__('admin.livrets.back_to_list')) ?></a>
+        <a href="<?= e(url('/livrets/' . $livret['id'])) ?>" class="text-sm text-icf-accent hover:underline"><?= e(__('livret.view_sections')) ?></a>
+    </div>
 </section>
