@@ -1,0 +1,19 @@
+# The app is served from /libre/public. Because the whole project sits under
+# XAMPP's htdocs in subfolder mode, this root .htaccess blocks direct web
+# access to everything outside public/ (source, config, .env, vendor, docs).
+
+# Block dotfiles (.env, .git, ...).
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(?!well-known/) - [F]
+
+    # Block application/support directories entirely.
+    RewriteRule ^(src|config|database|storage|lang|node_modules|vendor)(/|$) - [F]
+</IfModule>
+
+# Block sensitive file types by extension.
+<FilesMatch "\.(env|md|json|lock|sql|dist|log|ya?ml)$">
+    Require all denied
+</FilesMatch>
+
+Options -Indexes

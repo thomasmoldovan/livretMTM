@@ -1,0 +1,16 @@
+# Front-controller rewrite: route every non-file request through index.php.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /libre/public/
+
+    # Serve real files and directories directly (assets, etc.).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else -> front controller.
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+# No directory listings.
+Options -Indexes

@@ -1,0 +1,176 @@
+<?php
+
+/**
+ * Global helper functions (autoloaded via Composer "files").
+ *
+ * Kept intentionally small: the pure/bootstrap helpers (base_path, env, e, __,
+ * dd) must not assume any Core class exists. The convenience helpers below
+ * reference App\Core\* classes, which is safe because they are only resolved
+ * when the function is *called* (after the autoloader is registered).
+ */
+
+declare(strict_types=1);
+
+use App\Core\Config;
+use App\Core\Csrf;
+use App\Core\View;
+
+if (!function_exists('base_path')) {
+    /**
+     * Absolute path to the project root, optionally with a sub-path appended.
+     */
+    function base_path(string $path = ''): string
+    {
+        $root = dirname(__DIR__, 2); // src/Support -> project root
+        return $path === '' ? $root : $root . DIRECTORY_SEPARATOR . ltrim($path, '/\\');
+    }
+}
+
+if (!function_exists('env')) {
+    /**
+     * Read an environment value (populated by phpdotenv into $_ENV / $_SERVER).
+     * Casts the common string literals to their real types.
+     */
+    function env(string $key, mixed $default = null): mixed
+    {
+        $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
+
+        if ($value === false || $value === null) {
+            return $default;
+        }
+
+        return match (strtolower((string) $value)) {
+            'true', '(true)'   => true,
+            'false', '(false)' => false,
+            'null', '(null)'   => null,
+            'empty', '(empty)' => '',
+            default            => $value,
+        };
+    }
+}
+
+if (!function_exists('e')) {
+    /**
+     * Escape a value for safe HTML output. Use on EVERY dynamic string in views.
+     */
+    function e(mixed $value): string
+    {
+        return htmlspecialchars((string) ($value ?? ''), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+    }
+}
+
+if (!function_exists('__')) {
+    /**
+     * Translate a key from lang/fr.php. Supports dot notation (e.g. "nav.dashboard")
+     * and :placeholder substitution. Falls back to the key itself if missing.
+     */
+    function __(string $key, array $replace = []): string
+    {
+        static $strings = null;
+
+        if ($strings === null) {
+            $file = base_path('lang/fr.php');
+            $strings = is_file($file) ? (require $file) : [];
+        }
+
+        $value = $strings;
+        foreach (explode('.', $key) as $segment) {
+            if (is_array($value) && array_key_exists($segment, $value)) {
+                $value = $value[$segment];
+            } else {
+                $value = $key; // missing -> return the key for visibility
+                break;
+            }
+        }
+
+        if (!is_string($value)) {
+            return $key;
+        }
+
+        foreach ($replace as $search => $replacement) {
+            $value = str_replace(':' . $search, (string) $replacement, $value);
+        }
+
+        return $value;
+    }
+}
+
+if (!function_exists('url')) {
+    /**
+     * Absolute URL for an app-relative path (respects the subfolder base).
+     */
+    function url(string $path = ''): string
+    {
+        return Config::url($path);
+    }
+}
+
+if (!function_exists('asset')) {
+    /**
+     * URL for a file under public/assets, e.g. asset('css/app.css').
+     */
+    function asset(string $path): string
+    {
+        return Config::url('assets/' . ltrim($path, '/'));
+    }
+}
+
+if (!function_exists('config')) {
+    /**
+     * Read a config value by dot-notation key (e.g. config('app.name')).
+     */
+    function config(string $key, mixed $default = null): mixed
+    {
+        return Config::get($key, $default);
+    }
+}
+
+if (!function_exists('csrf_token')) {
+    function csrf_token(): string
+    {
+        return Csrf::token();
+    }
+}
+
+if (!function_exists('csrf_field')) {
+    /** Hidden CSRF input (already HTML-safe). Echo raw inside <form>. */
+    function csrf_field(): string
+    {
+        return Csrf::field();
+    }
+}
+
+if (!function_exists('method_field')) {
+    /** Hidden field to spoof PUT/PATCH/DELETE from an HTML form. */
+    function method_field(string $method): string
+    {
+        return '<input type="hidden" name="_method" value="' . e(strtoupper($method)) . '">';
+    }
+}
+
+if (!function_exists('partial')) {
+    /**
+     * Render a view partial to a string (no layout). Use inside views:
+     *   <?= partial('partials/flash') ?>
+     */
+    function partial(string $template, array $data = []): string
+    {
+        return View::renderPartial($template, $data);
+    }
+}
+
+if (!function_exists('dd')) {
+    /**
+     * Dump and die (development aid only).
+     */
+    function dd(mixed ...$vars): never
+    {
+        http_response_code(500);
+        echo '<pre style="padding:1rem;background:#1F3864;color:#D6E0F0;overflow:auto;">';
+        foreach ($vars as $var) {
+            var_dump($var);
+        }
+        echo '</pre>';
+        exit(1);
+    }
+}

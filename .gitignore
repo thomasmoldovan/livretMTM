@@ -21,6 +21,9 @@ Thumbs.db
 *.doc
 *.pdf
 
+# Rendered source-PDF images (regenerated from the PDFs; not committed)
+pdf-images/
+
 # Logs & Temp
 *.log
 tmp/
