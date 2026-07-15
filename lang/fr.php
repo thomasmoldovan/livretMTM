@@ -3,41 +3,47 @@
 /**
  * Central French strings (i18n-ready).
  *
- * Access via __('group.key'). This is the single source of truth for all
- * user-facing UI text — French only for now, but structured so another
- * language could be added later without touching templates.
+ * Access via __('group.key'), with :placeholder substitution. Single source of
+ * truth for user-facing text — French only for now, structured for later i18n.
  */
 
 declare(strict_types=1);
 
 return [
     'nav' => [
-        'home'  => 'Accueil',
-        'guide' => 'Guide',
-        'login' => 'Connexion',
+        'dashboard' => 'Tableau de bord',
+        'login'     => 'Connexion',
+        'logout'    => 'Déconnexion',
     ],
 
-    'home' => [
-        'title'      => 'Accueil',
-        'heading'    => 'Application initialisée',
-        'subheading' => 'Le socle technique (Phase 0) est en place et fonctionnel.',
-        'checks'     => 'Vérifications du socle',
-        'next_label' => 'Prochaine étape',
-        'next_body'  => 'Phase 1 — Authentification : connexion, invitation par e-mail et réinitialisation du mot de passe.',
+    'auth' => [
+        'login_title'    => 'Connexion',
+        'login_subtitle' => 'Accédez à votre livret de suivi.',
+        'email'          => 'Adresse e-mail',
+        'password'       => 'Mot de passe',
+        'submit'         => 'Se connecter',
+        'invalid'        => 'E-mail ou mot de passe incorrect.',
+        'fill_fields'    => 'Veuillez renseigner votre e-mail et votre mot de passe.',
+        'welcome_back'   => 'Bienvenue, :name.',
+        'logged_out'     => 'Vous êtes déconnecté·e.',
+        'please_login'   => 'Veuillez vous connecter pour continuer.',
     ],
 
-    'status' => [
-        'php'         => 'PHP',
-        'env'         => 'Environnement',
-        'db'          => 'Base de données',
-        'db_ok'       => 'Connectée',
-        'db_fail'     => 'Non connectée',
-        'session'     => 'Session',
-        'session_ok'  => 'Active',
-        'csrf'        => 'Jeton CSRF',
-        'csrf_ok'     => 'Présent',
-        'autoload'    => 'Chargement automatique',
-        'autoload_ok' => 'PSR-4 actif',
+    'roles' => [
+        'apprentice' => 'Apprenant·e',
+        'tutor'      => 'Tuteur·rice',
+        'trainer'    => 'Formateur·rice',
+        'admin'      => 'Administration',
+    ],
+
+    'dashboard' => [
+        'title'       => 'Tableau de bord',
+        'greeting'    => 'Bonjour, :name',
+        'placeholder' => 'Votre espace est prêt. Les vues par rôle (livrets et actions en attente) arriveront dans une prochaine étape.',
+        'account'     => 'Compte',
+        'role'        => 'Rôle',
+        'last_login'  => 'Dernière connexion',
+        'never'       => '—',
     ],
 
     'errors' => [

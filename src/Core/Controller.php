@@ -12,9 +12,9 @@ abstract class Controller
     /**
      * @param array<string, mixed> $data
      */
-    protected function view(string $template, array $data = [], int $status = 200): Response
+    protected function view(string $template, array $data = [], int $status = 200, ?string $layout = 'layouts/app'): Response
     {
-        return Response::html(View::render($template, $data), $status);
+        return Response::html(View::render($template, $data, $layout), $status);
     }
 
     /** Redirect to an app-relative path (subfolder-aware). */

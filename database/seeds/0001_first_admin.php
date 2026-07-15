@@ -13,8 +13,8 @@
 declare(strict_types=1);
 
 return function (PDO $pdo): void {
-    $email    = (string) env('SEED_ADMIN_EMAIL', 'admin@icf-atlantique.local');
-    $password = (string) env('SEED_ADMIN_PASSWORD', 'admin1234');
+    $email    = (string) env('SEED_ADMIN_EMAIL', 'admin@libre.com');
+    $password = (string) env('SEED_ADMIN_PASSWORD', 'password');
 
     $existing = $pdo->prepare('SELECT id FROM users WHERE email = ?');
     $existing->execute([$email]);
@@ -31,8 +31,8 @@ return function (PDO $pdo): void {
     $insert->execute([
         $email,
         password_hash($password, PASSWORD_DEFAULT),
-        'Administration',
-        'ICF',
+        'Admin',
+        'Libre',
         'admin',
     ]);
 

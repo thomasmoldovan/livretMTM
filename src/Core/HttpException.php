@@ -35,8 +35,10 @@ class HttpException extends RuntimeException
         return new self(403, $message);
     }
 
-    public static function pageExpired(string $message = 'Session expirée, veuillez réessayer.'): self
+    public static function pageExpired(string $message = 'Jeton de sécurité invalide ou expiré. Veuillez réessayer.'): self
     {
-        return new self(419, $message);
+        // Use 403, not the unofficial 419: Apache/mod_php rewrites unknown
+        // status codes to 500 before they reach the client.
+        return new self(403, $message);
     }
 }

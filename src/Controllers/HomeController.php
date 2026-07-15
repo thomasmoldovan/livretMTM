@@ -4,26 +4,19 @@ declare(strict_types=1);
 
 namespace App\Controllers;
 
-use App\Core\Config;
+use App\Core\Auth;
 use App\Core\Controller;
-use App\Core\Db;
 use App\Core\Request;
 use App\Core\Response;
 
 /**
- * Skeleton landing page — proves the full pipeline end-to-end in Phase 0.
- * Replaced by the real dashboard/auth entry points in later phases.
+ * Root entry point. No anonymous access (REQUIREMENTS §2.2), so "/" just routes
+ * the visitor to their dashboard or the login page.
  */
 final class HomeController extends Controller
 {
     public function index(Request $request): Response
     {
-        return $this->view('home', [
-            'title'       => __('home.title'),
-            'appName'     => (string) Config::get('app.name'),
-            'appEnv'      => (string) Config::get('app.env'),
-            'phpVersion'  => PHP_VERSION,
-            'dbConnected' => Db::ping(),
-        ]);
+        return $this->redirect(Auth::check() ? '/dashboard' : '/login');
     }
 }

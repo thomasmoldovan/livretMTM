@@ -19,10 +19,21 @@
                 <p class="font-semibold"><?= e(config('app.name')) ?></p>
                 <p class="text-xs text-icf-pale">ICF Atlantique Formation — Saint-Nazaire</p>
             </div>
-            <nav class="ml-auto flex items-center gap-1 text-sm">
-                <a href="<?= e(url('/')) ?>" class="rounded-md px-3 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white">
-                    <?= e(__('nav.home')) ?>
-                </a>
+            <nav class="ml-auto flex items-center gap-3 text-sm">
+                <?php if (is_logged_in()): $navUser = current_user(); ?>
+                    <span class="hidden text-icf-pale sm:inline"><?= e(trim($navUser['first_name'] . ' ' . $navUser['last_name'])) ?></span>
+                    <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white ring-1 ring-white/20"><?= e(__('roles.' . $navUser['role'])) ?></span>
+                    <form method="post" action="<?= e(url('/logout')) ?>" class="inline">
+                        <?= csrf_field() ?>
+                        <button type="submit" class="rounded-md px-3 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white">
+                            <?= e(__('nav.logout')) ?>
+                        </button>
+                    </form>
+                <?php else: ?>
+                    <a href="<?= e(url('/login')) ?>" class="rounded-md px-3 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white">
+                        <?= e(__('nav.login')) ?>
+                    </a>
+                <?php endif; ?>
             </nav>
         </div>
     </header>

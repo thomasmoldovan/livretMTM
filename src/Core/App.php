@@ -71,7 +71,6 @@ final class App
         return match ($status) {
             403     => 'Accès refusé',
             404     => 'Page introuvable',
-            419     => 'Session expirée',
             default => 'Erreur serveur',
         };
     }

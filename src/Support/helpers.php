@@ -11,6 +11,7 @@
 
 declare(strict_types=1);
 
+use App\Core\Auth;
 use App\Core\Config;
 use App\Core\Csrf;
 use App\Core\View;
@@ -122,6 +123,25 @@ if (!function_exists('config')) {
     function config(string $key, mixed $default = null): mixed
     {
         return Config::get($key, $default);
+    }
+}
+
+if (!function_exists('current_user')) {
+    /**
+     * The current authenticated user array, or null. Safe columns only.
+     *
+     * @return array<string, mixed>|null
+     */
+    function current_user(): ?array
+    {
+        return Auth::user();
+    }
+}
+
+if (!function_exists('is_logged_in')) {
+    function is_logged_in(): bool
+    {
+        return Auth::check();
     }
 }
 
