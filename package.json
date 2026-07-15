@@ -6,9 +6,11 @@
     "scripts": {
         "dev": "tailwindcss -i ./src/css/app.css -o ./public/assets/css/app.css --watch",
         "build": "tailwindcss -i ./src/css/app.css -o ./public/assets/css/app.css --minify",
-        "vendor:jquery": "node -e \"require('fs').copyFileSync('node_modules/jquery/dist/jquery.min.js','public/assets/js/jquery.min.js')\""
+        "vendor:jquery": "node -e \"require('fs').copyFileSync('node_modules/jquery/dist/jquery.min.js','public/assets/js/jquery.min.js')\"",
+        "vendor:icons": "node -e \"const fs=require('fs');fs.copyFileSync('node_modules/bootstrap-icons/font/bootstrap-icons.css','public/assets/css/bootstrap-icons.css');fs.cpSync('node_modules/bootstrap-icons/font/fonts','public/assets/css/fonts',{recursive:true})\""
     },
     "devDependencies": {
+        "bootstrap-icons": "^1.13.1",
         "jquery": "^3.7.1",
         "tailwindcss": "^3.4.17"
     }

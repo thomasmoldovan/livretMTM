@@ -11,3 +11,13 @@
         text-rendering: optimizeLegibility;
     }
 }
+
+@layer components {
+    .tooltip-icon {
+        @apply relative inline-flex cursor-help align-middle text-slate-400 outline-none transition hover:text-icf-accent focus-visible:text-icf-accent;
+    }
+
+    .tooltip-bubble {
+        @apply pointer-events-none absolute bottom-full left-1/2 z-10 mb-2 hidden w-max max-w-xs -translate-x-1/2 rounded-md bg-navy px-2.5 py-1.5 text-xs font-normal normal-case text-white shadow-lg group-hover:block group-focus-visible:block;
+    }
+}

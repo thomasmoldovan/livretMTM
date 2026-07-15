@@ -145,6 +145,13 @@ if (!function_exists('is_logged_in')) {
     }
 }
 
+if (!function_exists('user_has_role')) {
+    function user_has_role(string ...$roles): bool
+    {
+        return Auth::hasRole(...$roles);
+    }
+}
+
 if (!function_exists('csrf_token')) {
     function csrf_token(): string
     {
@@ -165,6 +172,23 @@ if (!function_exists('method_field')) {
     function method_field(string $method): string
     {
         return '<input type="hidden" name="_method" value="' . e(strtoupper($method)) . '">';
+    }
+}
+
+if (!function_exists('info_icon')) {
+    /**
+     * A small "i" info icon with a hover/focus tooltip, rendered next to a
+     * field or heading. Hidden when the current user has turned tooltips off
+     * in their settings (guests/unresolved users default to shown).
+     */
+    function info_icon(string $text): string
+    {
+        $user = current_user();
+        if ($user !== null && (int) ($user['show_tooltips'] ?? 1) === 0) {
+            return '';
+        }
+
+        return partial('partials/info-icon', ['text' => $text]);
     }
 }
 

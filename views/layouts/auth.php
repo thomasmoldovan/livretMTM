@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= isset($title) ? e($title) . ' — ' : '' ?><?= e(config('app.name')) ?></title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F3864'/><text x='16' y='23' font-size='19' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='700'>L</text></svg>">
+    <link rel="stylesheet" href="<?= e(asset('css/bootstrap-icons.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="flex min-h-full items-center justify-center bg-slate-100 px-4 py-10">

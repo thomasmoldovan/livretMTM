@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= isset($title) ? e($title) . ' — ' : '' ?><?= e(config('app.name')) ?></title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231F3864'/><text x='16' y='23' font-size='19' fill='white' text-anchor='middle' font-family='sans-serif' font-weight='700'>L</text></svg>">
+    <link rel="stylesheet" href="<?= e(asset('css/bootstrap-icons.css')) ?>">
     <link rel="stylesheet" href="<?= e(asset('css/app.css')) ?>">
 </head>
 <body class="flex min-h-full flex-col bg-slate-50 text-slate-800 antialiased">
@@ -21,6 +22,15 @@
             </div>
             <nav class="ml-auto flex items-center gap-3 text-sm">
                 <?php if (is_logged_in()): $navUser = current_user(); ?>
+                    <?php if (user_has_role('admin')): ?>
+                        <a href="<?= e(url('/admin/users')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.users.title')) ?></a>
+                        <a href="<?= e(url('/admin/promotions')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.promotions.title')) ?></a>
+                        <a href="<?= e(url('/admin/livrets')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white"><?= e(__('admin.livrets.title')) ?></a>
+                    <?php endif; ?>
+                    <a href="<?= e(url('/settings')) ?>" class="rounded-md px-2 py-1.5 text-icf-pale transition hover:bg-white/10 hover:text-white" title="<?= e(__('nav.settings')) ?>">
+                        <i class="bi bi-gear" aria-hidden="true"></i>
+                        <span class="hidden lg:inline"><?= e(__('nav.settings')) ?></span>
+                    </a>
                     <span class="hidden text-icf-pale sm:inline"><?= e(trim($navUser['first_name'] . ' ' . $navUser['last_name'])) ?></span>
                     <span class="rounded-full bg-white/10 px-2 py-0.5 text-xs text-white ring-1 ring-white/20"><?= e(__('roles.' . $navUser['role'])) ?></span>
                     <form method="post" action="<?= e(url('/logout')) ?>" class="inline">

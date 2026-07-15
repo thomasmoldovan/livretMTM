@@ -79,7 +79,7 @@ final class Auth
         }
 
         $user = Db::fetch(
-            'SELECT id, email, first_name, last_name, role, is_active, last_login_at, created_at
+            'SELECT id, email, first_name, last_name, role, is_active, show_tooltips, last_login_at, created_at
              FROM users WHERE id = ?',
             [(int) $id],
         );
