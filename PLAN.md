@@ -224,18 +224,20 @@ A single **Authorizer** answers `canEdit(user, livret, sectionKey)` and `canView
 > Phase 0 skeleton → **Auth** (login + invite/set-password) → **Admin** creates one livret + the apprentice/tutor/trainer accounts → **three representative section forms**: **S0 Identity** (admin, text), **S2 Behavior grid** (tutor, radio grid), **S3b one CCP evaluation** (trainer, textarea + number) → **role-gated view + save** + a minimal per-role dashboard listing the livret.
 > These three sections deliberately cover the main input archetypes (text fields, a checkbox/radio grid, and comment+number). **Deferred from MVP:** PDF, full audit, help/Guide, cohorts, and validation-locking (locking is the *first* increment right after MVP).
 
-| Phase | Deliverable |
-|------|-------------|
-| **0 — Skeleton** | Composer + deps, `.env` loader, front controller, Router, View/layout, PDO `Db`, Session/CSRF, Tailwind build, `lang/fr.php`, base branding (Appendix E). |
-| **1 — Auth** | Login/logout, hashed passwords, self-service email reset, session guard, roles; seed first admin. |
-| **2 — Admin core** | User CRUD, promotions (cohorts) CRUD, livret create + assign apprentice/tutor/trainer, statuses. |
-| **3 — Shell & dashboards** | Per-role dashboard (livrets + pending), livret overview + section nav, privacy isolation wired to Authorizer. |
-| **4 — Section forms** | Seed catalogs (competencies/criteria/BAT); build S0, S2, S3a/b/c, S4, S5, S6, S7 with partial saves, French labels, **info-icon tooltips**; apply **Appendix D corrections**. |
-| **5 — Validation & locking** | *Valider*/*Rouvrir* actions, per-block locks, admin override. |
-| **6 — Audit trail** | Field-level change logging on all writes + validation/login/export events; admin audit view. |
-| **7 — PDF export** | Print template + Dompdf, draft watermark, validations rendered, admin-only. |
-| **8 — Help & Guide** | Tooltip content, Guide page (objectives, mode d'emploi, synoptic, exam), who-fills-what, FAQ, contact. |
-| **9 — Hardening** | CSRF/validation/error pages, security pass, GDPR delete/anonymize, responsive + branding polish, seed/demo data. |
+Status legend: ✅ done · 🔨 in progress · ⬜ planned. Update the row when a phase lands.
+
+| Phase | Deliverable | Status |
+|------|-------------|--------|
+| **0 — Skeleton** | Composer + deps, `.env` loader, front controller, Router, View/layout, PDO `Db`, Session/CSRF, Tailwind build, `lang/fr.php`, base branding (Appendix E). | ✅ **Done** — 2026-07-15 (`ac1f50d`) |
+| **1 — Auth** | Login/logout, hashed passwords, self-service email reset, session guard, roles; seed first admin. | ⬜ Next |
+| **2 — Admin core** | User CRUD, promotions (cohorts) CRUD, livret create + assign apprentice/tutor/trainer, statuses. | ⬜ Planned |
+| **3 — Shell & dashboards** | Per-role dashboard (livrets + pending), livret overview + section nav, privacy isolation wired to Authorizer. | ⬜ Planned |
+| **4 — Section forms** | Seed catalogs (competencies/criteria/BAT); build S0, S2, S3a/b/c, S4, S5, S6, S7 with partial saves, French labels, **info-icon tooltips**; apply **Appendix D corrections**. | ⬜ Planned |
+| **5 — Validation & locking** | *Valider*/*Rouvrir* actions, per-block locks, admin override. | ⬜ Planned |
+| **6 — Audit trail** | Field-level change logging on all writes + validation/login/export events; admin audit view. | ⬜ Planned |
+| **7 — PDF export** | Print template + Dompdf, draft watermark, validations rendered, admin-only. | ⬜ Planned |
+| **8 — Help & Guide** | Tooltip content, Guide page (objectives, mode d'emploi, synoptic, exam), who-fills-what, FAQ, contact. | ⬜ Planned |
+| **9 — Hardening** | CSRF/validation/error pages, security pass, GDPR delete/anonymize, responsive + branding polish, seed/demo data. | ⬜ Planned |
 
 Each phase is independently testable with one real livret before moving on (mirrors the "test with 1 apprentice first" guidance).
 

@@ -94,10 +94,10 @@ The full MySQL schema lives in [PLAN.md §4](PLAN.md). In short:
 
 ## 7. Current repository state
 
-Already scaffolded (initial commit): `.env` / `.env.example`, `composer.json` (PHP ^8.2), `.gitignore`, `README.md`. Source docs present in **both `.docx` and `.pdf`**. Documentation added: `REQUIREMENTS.md` (build-ready spec), `PLAN.md` (architecture + schema + milestones), `SUMMARY.md`, `QUESTIONS.md` (all answered). **No application code yet.**
+Scaffolded and documented: `.env` / `.env.example`, `composer.json` (PHP ^8.2), `.gitignore`, `README.md`, plus `REQUIREMENTS.md` (build-ready spec), `PLAN.md` (architecture + schema + milestones), `SUMMARY.md`, `QUESTIONS.md` (all answered). Source docs present in **both `.docx` and `.pdf`**. **Phase 0 (skeleton) is built, verified, and committed** (`ac1f50d`, 2026-07-15) — bootable PHP app at `/libre/public`. Phase status is tracked in [PLAN.md §7](PLAN.md).
 
 ## 8. Next steps
 
-Discovery, spec, and plan are complete. Next is to **build**, starting with an **MVP** (a thin end-to-end slice) and then following the phases in [PLAN.md §7](PLAN.md). The MVP scope and a couple of onboarding details are being confirmed before Phase 0.
+Discovery, spec, plan, and **Phase 0 (skeleton)** are complete. The build follows the phased milestones in [PLAN.md §7](PLAN.md), where each phase's status is marked. Next is the **MVP** vertical slice, beginning with **Phase 1 — Auth** (login + email invite/set-password).
 
-> No application code has been written yet.
+> Phase 0 done and verified 2026-07-15; Phase 1 (Auth) is next.
