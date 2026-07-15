@@ -1,0 +1,6 @@
+parameters:
+    level: 6          # Start with 8 and increase to 9 as you fix issues
+    paths:
+        - src
+        - tests
+    # phpVersion: 80200   # Optional: explicitly tell PHPStan you're on 8.2

@@ -10,12 +10,24 @@ namespace App\Core;
  * Phase 1 scope: verify email + password, establish/clear the session, and
  * expose the current user + role. Email invite/set-password and self-service
  * reset are deferred (added when the mail flow lands).
+ *
+ * @phpstan-type AuthUser array{
+ *     id: int|string,
+ *     email: string,
+ *     first_name: string,
+ *     last_name: string,
+ *     role: string,
+ *     is_active: int|string,
+ *     show_tooltips: int|string,
+ *     last_login_at: mixed,
+ *     created_at: mixed
+ * }
  */
 final class Auth
 {
     private const SESSION_KEY = 'auth_user_id';
 
-    /** Request-scoped cache of the resolved user (null = resolved-as-guest). */
+    /** @var AuthUser|null Request-scoped cache of the resolved user (null = resolved-as-guest). */
     private static ?array $cached = null;
     private static bool $resolved = false;
 
@@ -64,7 +76,7 @@ final class Auth
      * The current authenticated user (safe columns only, no password hash),
      * or null if not logged in / inactive.
      *
-     * @return array<string, mixed>|null
+    * @return AuthUser|null
      */
     public static function user(): ?array
     {

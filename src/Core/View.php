@@ -17,6 +17,9 @@ use RuntimeException;
  */
 final class View
 {
+    /**
+     * @param array<string, mixed> $data
+     */
     public static function render(string $template, array $data = [], ?string $layout = 'layouts/app'): string
     {
         $content = self::renderPartial($template, $data);

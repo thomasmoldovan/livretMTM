@@ -11,12 +11,20 @@ namespace App\Core;
  * Middleware are callables: fn(Request $request, callable $next): Response.
  * (No middleware is registered in Phase 0 — the pipeline is ready for auth
  * and role guards in later phases.)
+ *
+ * @phpstan-type RouteHandler callable|array{class-string, string}
+ * @phpstan-type Middleware callable(Request, callable(Request): Response): Response
+ * @phpstan-type RouteDefinition array{regex: string, handler: RouteHandler, middleware: list<Middleware>}
  */
 final class Router
 {
-    /** @var array<string, array<int, array{regex:string, handler:callable|array, middleware:array<int,callable>}>> */
+    /** @var array<string, list<RouteDefinition>> */
     private array $routes = [];
 
+    /**
+     * @param RouteHandler $handler
+     * @param list<Middleware> $middleware
+     */
     public function add(string $method, string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->routes[strtoupper($method)][] = [
@@ -26,21 +34,37 @@ final class Router
         ];
     }
 
+    /**
+     * @param RouteHandler $handler
+     * @param list<Middleware> $middleware
+     */
     public function get(string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->add('GET', $pattern, $handler, $middleware);
     }
 
+    /**
+     * @param RouteHandler $handler
+     * @param list<Middleware> $middleware
+     */
     public function post(string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->add('POST', $pattern, $handler, $middleware);
     }
 
+    /**
+     * @param RouteHandler $handler
+     * @param list<Middleware> $middleware
+     */
     public function put(string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->add('PUT', $pattern, $handler, $middleware);
     }
 
+    /**
+     * @param RouteHandler $handler
+     * @param list<Middleware> $middleware
+     */
     public function delete(string $pattern, callable|array $handler, array $middleware = []): void
     {
         $this->add('DELETE', $pattern, $handler, $middleware);
@@ -70,7 +94,7 @@ final class Router
     }
 
     /**
-     * @param array{regex:string, handler:callable|array, middleware:array<int,callable>} $route
+    * @param RouteDefinition $route
      * @param array<string, string> $params
      */
     private function runPipeline(array $route, Request $request, array $params): Response
@@ -88,11 +112,12 @@ final class Router
     }
 
     /**
+     * @param RouteHandler $handler
      * @param array<string, string> $params
      */
     private function invoke(callable|array $handler, Request $request, array $params): Response
     {
-        if (is_array($handler) && is_string($handler[0] ?? null)) {
+        if (is_array($handler) && !is_object($handler[0])) {
             [$class, $method] = $handler;
             $handler = [new $class(), $method];
         }

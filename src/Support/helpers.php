@@ -36,7 +36,7 @@ if (!function_exists('env')) {
     {
         $value = $_ENV[$key] ?? $_SERVER[$key] ?? getenv($key);
 
-        if ($value === false || $value === null) {
+        if ($value === false) {
             return $default;
         }
 
@@ -64,6 +64,8 @@ if (!function_exists('__')) {
     /**
      * Translate a key from lang/fr.php. Supports dot notation (e.g. "nav.dashboard")
      * and :placeholder substitution. Falls back to the key itself if missing.
+        *
+        * @param array<string, mixed> $replace
      */
     function __(string $key, array $replace = []): string
     {
@@ -196,6 +198,8 @@ if (!function_exists('partial')) {
     /**
      * Render a view partial to a string (no layout). Use inside views:
      *   <?= partial('partials/flash') ?>
+     *
+     * @param array<string, mixed> $data
      */
     function partial(string $template, array $data = []): string
     {
