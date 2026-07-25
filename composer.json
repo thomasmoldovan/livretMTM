@@ -31,5 +31,18 @@
     "require-dev": {
         "phpstan/phpstan": "*",
         "phpunit/phpunit": "*"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:coverage": "phpunit --coverage-html build/coverage --coverage-text"
+    },
+    "scripts-descriptions": {
+        "test": "Run the PHPUnit suite against the _test database.",
+        "test:coverage": "Run the suite and write an HTML coverage report to build/coverage."
     }
 }

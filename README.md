@@ -47,6 +47,18 @@ See [PLAN.md](PLAN.md) §2 for the planned directory layout and §4 for the data
 - **Database**: MySQL
 - **Dependencies**: Managed via Composer
 
+## Tests
+
+```bash
+composer test              # PHPUnit, against <DB_NAME>_test
+composer test:coverage     # + HTML report at build/coverage/index.html
+```
+
+The suite rebuilds the test schema from `database/migrations/` on every run and
+never touches the development database. Coverage needs pcov or Xdebug. See
+[tests/README.md](tests/README.md) for the harness, the layout, and what the
+security suite asserts.
+
 ## Documentation
 
 - `REQUIREMENTS.md` - Build-ready functional spec (roles, sections, permissions, features)

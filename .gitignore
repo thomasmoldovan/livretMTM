@@ -24,6 +24,16 @@ Thumbs.db
 # Rendered source-PDF images (regenerated from the PDFs; not committed)
 pdf-images/
 
+# Tests & coverage
+.phpunit.cache/
+.phpunit.result.cache
+phpunit.xml
+build/
+coverage/
+clover.xml
+coverage.xml
+junit.xml
+
 # Logs & Temp
 *.log
 tmp/

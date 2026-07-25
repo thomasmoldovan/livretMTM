@@ -263,6 +263,11 @@ if (!function_exists('partial')) {
 if (!function_exists('dd')) {
     /**
      * Dump and die (development aid only).
+     *
+     * Terminates the process, so it cannot run inside the test process; its
+     * behaviour is covered by a subprocess test instead (see HelpersTest).
+     *
+     * @codeCoverageIgnore
      */
     function dd(mixed ...$vars): never
     {
