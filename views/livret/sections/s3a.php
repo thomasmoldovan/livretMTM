@@ -23,8 +23,8 @@ $inputCls = form_input_class();
                     $compId = (int) $competency['id'];
                     $row    = $log[$compId] ?? ['eval_date' => null, 'note' => null];
                     ?>
-                    <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[auto,1fr,220px] sm:items-start">
-                        <div class="text-sm font-medium text-slate-700">
+                    <div class="grid grid-cols-1 gap-3 p-4 sm:grid-cols-[minmax(0,1fr),11rem] sm:items-start lg:grid-cols-[16rem,minmax(0,1fr),11rem]">
+                        <div class="min-w-0 text-sm font-medium text-slate-700 sm:col-span-2 lg:col-span-1">
                             M<?= (int) $competency['module_no'] ?> — <?= e($competency['label']) ?>
                         </div>
                         <label class="block text-xs text-slate-500"><?= e(__('sections.s3a_fields.note')) ?>
